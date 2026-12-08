@@ -1,0 +1,21 @@
+services:
+  fermo:
+    image: ghcr.io/gabriy2/fermo:latest
+    container_name: fermo
+    restart: unless-stopped
+    environment:
+      # Names of containers that must never be stopped (comma separated).
+      # The fermo container always excludes itself.
+      IGNORE: "zerobyte"
+      # Secret part of the URL: the webhooks become /<TOKEN>/stop and /<TOKEN>/start
+      TOKEN: "change-me-to-a-long-random-string"
+      # Seconds each container gets to stop before being killed
+      STOP_TIMEOUT: "30"
+    ports:
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - fermo-data:/data
+
+volumes:
+  fermo-data:
